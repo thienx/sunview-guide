@@ -389,6 +389,19 @@ footer .f2{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.3px}
 .room-go svg{width:14px;height:14px}
 @media(min-width:760px){.rooms-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
 
+/* footer — full-bleed photo */
+footer{position:relative;margin-top:60px;min-height:92vh;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;
+  padding:0 24px calc(env(safe-area-inset-bottom) + 100px);color:#f1e4c8;overflow:hidden;border:0}
+footer .ft-bg{position:absolute;inset:0;z-index:0}
+footer .ft-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+footer::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,var(--paper) 0%,rgba(20,12,6,.35) 20%,rgba(20,12,6,.45) 50%,rgba(14,9,6,.9) 100%)}
+footer>*:not(.ft-bg){position:relative;z-index:2}
+footer .mark{width:116px;height:116px;margin:0 auto 4px;filter:drop-shadow(0 0 18px rgba(240,180,80,.35))}
+footer .f1{font-family:var(--serif);font-style:italic;font-size:clamp(30px,8.4vw,44px);line-height:1.18;color:#fbf1dc;text-shadow:0 2px 16px rgba(0,0,0,.45);margin-bottom:14px}
+footer .f2{font-size:13px;color:rgba(241,228,200,.78);margin-top:4px;letter-spacing:.2px}
+@media(min-width:760px){footer{padding-bottom:110px}}
+
 /* ============ TOUCH TARGETS ============ */
 .tb-btn{width:42px;height:42px}
 .lang button{padding:8px 12px}
@@ -468,7 +481,7 @@ const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JS
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- SLOGAN (đổi ở đây) ---------- */
-const SLOGAN = {en:'Live Hà Nội like a local.', vi:'Sống Hà Nội như người Hà Nội.'};
+const SLOGAN = {en:'Wake up by the lake,<br>live like a local.', vi:'Thức dậy bên hồ,<br>sống như người Hà Nội.'};
 
 const PROPS = {
   tb:{slug:'truc-bach', street:'Trúc Bạch', no:'37', addr:'37 Trúc Bạch, Ba Đình, Hà Nội', color:'#3d5c48',
@@ -666,7 +679,7 @@ function renderProperty(pid, tab, keepScroll){
    </section>
    <nav class="tabs"><div class="tabs-in">${tabs.map(k=>`<button class="tab${k===tab?' on':''}" data-tab="${k}">${t.tabs[k]}</button>`).join('')}</div></nav>
    <main class="wrap" id="panel"></main>
-   <footer class="tiles">${logo('d')}<div class="f1">${SLOGAN[lang]}</div><div class="f2">Sunview Apartment, ${p.addr}</div><div class="f2">${t.footer}</div></footer>
+   <footer><div class="ft-bg"><img loading="lazy" src="images/tv-11.jpg" alt=""></div>${logo('b')}<div class="f1">${SLOGAN[lang]}</div><div class="f2"><b style="font-weight:600;color:#f1dfb6">Sunview Apartment</b></div><div class="f2">${p.addr}</div><div class="f2">${t.footer}</div></footer>
    ${fab(t.waHi(p.street))}`;
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{location.hash='/'+p.slug+'/'+b.dataset.tab});
   slideshow($('#hero'),p.photos,$('#hcap'));
@@ -698,7 +711,7 @@ function pWelcome(pid){
       <button class="pw" data-pw="${esc(w[3])}">${I.copy}${esc(w[3])}</button></div>`).join('')}
     <div class="q"><div class="k">${t.checkin}</div><div class="v">14:00</div><div class="s">${t.from} 2:00 PM</div></div>
     <div class="q"><div class="k">${t.checkout}</div><div class="v">12:00</div><div class="s">${t.by} 12:00 noon</div></div>
-    <div class="q full"><div class="k">${t.gate}</div><div class="v">${L(p.gate)}</div><div class="s">${L(p.gateNote)}<br>${t.maxG(p.maxGuests)}</div></div>
+    <div class="q full"><div class="k">${t.gate}</div><div class="v">${L(p.gate)}</div><div class="s">${L(p.gateNote)}</div></div>
     <div class="q full"><div class="k">${t.hotline}</div><a class="call" href="tel:0869767899">${I.phone}0869 767 899</a></div>
   </div>
 
