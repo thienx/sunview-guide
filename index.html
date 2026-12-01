@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sunview Apartment — A Local's Guide to Hà Nội</title>
-<meta name="description" content="Sunview Apartment · Trúc Bạch & Trấn Vũ · A local's guide to Hà Nội">
+<meta name="description" content="Sunview Apartment, Trúc Bạch &amp; Trấn Vũ. Wake up by the lake, live like a local. Your guest guide to Hà Nội.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunview Apartment">
+<meta property="og:title" content="Sunview Apartment, Hà Nội guest guide">
+<meta property="og:description" content="Wake up by the lake, live like a local. WiFi, house guide and our favourite places around Trúc Bạch Lake.">
+<meta property="og:url" content="https://thienx.github.io/sunview-guide/">
+<meta property="og:image" content="https://thienx.github.io/sunview-guide/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thienx.github.io/sunview-guide/images/og.jpg">
 <meta name="theme-color" content="#ebe2cf" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17100b" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -394,6 +404,9 @@ footer{position:relative;margin-top:60px;min-height:92vh;min-height:92svh;displa
   padding:0 24px calc(env(safe-area-inset-bottom) + 100px);color:#f1e4c8;overflow:hidden;border:0}
 footer .ft-bg{position:absolute;inset:0;z-index:0}
 footer .ft-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+footer .ft-tb img{object-position:45% 42%}
+@media(min-width:760px){footer .ft-tb img{object-position:50% 64%}}
+footer .ft-tv img{object-position:30% 55%}
 footer::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,var(--paper) 0%,rgba(20,12,6,.35) 20%,rgba(20,12,6,.45) 50%,rgba(14,9,6,.9) 100%)}
 footer>*:not(.ft-bg){position:relative;z-index:2}
@@ -489,11 +502,11 @@ const PROPS = {
       wifi:[['Floor 3','Tầng 3','Sunview 3F','37trucbach3f'],['Floor 4','Tầng 4','37 Truc Bach T4','37373737']],
       gate:{en:'8:00 AM – 12:30 AM',vi:'08:00 – 00:30'}, gateNote:{en:'Coming back after 12:30 AM? Message us first.',vi:'Về sau 00:30? Nhắn chúng tôi trước nhé.'},
       photos:[
-        ['tb-6','Late sun through the bedroom curtains','Nắng chiều xuyên rèm phòng ngủ'],
+        ['tb-4','A quiet drink on the balcony','Ly nước chiều ngoài ban công'],
         ['tb-5','The lake, framed by your window','Mặt hồ trong khung cửa sổ'],
         ['tb-3','Your balcony among the trees','Ban công giữa tán cây xanh'],
         ['tb-1','Number 37, Trúc Bạch Street','Số 37 phố Trúc Bạch'],
-        ['tb-4','A quiet drink on the balcony','Ly nước chiều ngoài ban công']]},
+        ['tb-6','Late sun through the bedroom curtains','Nắng chiều xuyên rèm phòng ngủ']]},
   tv:{slug:'tran-vu', street:'Trấn Vũ', no:'128–132', addr:'128–132 Trấn Vũ, Ba Đình, Hà Nội', color:'#962f1f',
       maxGuests:4,
       wifi:[['Floor 2','Tầng 2','Sunview 2','128tranvu'],['Floor 3','Tầng 3','Sunview','128tranvu']],
@@ -516,12 +529,19 @@ const ROOMS = [
   {pid:'tv', img:'room-2', url:'https://www.airbnb.com/rooms/1639964367456018998', name:{en:'Two bedrooms with bathtub',vi:'2 phòng ngủ, có bồn tắm'}, br:2, ba:2, beds:{en:'2 king beds',vi:'2 giường king'}, guests:4},
   {pid:'tv', img:'room-4', url:'https://www.airbnb.com/rooms/1794137803922987346', name:{en:'Luxury one-bedroom',vi:'1 phòng ngủ cao cấp'}, br:1, ba:1, beds:{en:'1 king bed',vi:'1 giường king'}, guests:2}
 ];
+/* ---------- HOST NOTE (lời nhắn chủ nhà) ---------- */
+const HOST_NOTE = {
+  tb:{en:"Welcome home to Trúc Bạch. Open the balcony door in the morning and you'll hear Hà Nội waking up by the lake: a bicycle bell, a street vendor's call, a bamboo broom on the pavement. Stay as long as you like, take things slowly, and message us whenever you need anything. We're just around the corner.",
+      vi:"Chào mừng bạn về nhà ở phố Trúc Bạch. Sáng ra mở cửa ban công, bạn sẽ nghe Hà Nội thức dậy bên hồ: tiếng chuông xe đạp, tiếng rao quà sáng, tiếng chổi tre lướt trên hè phố. Cứ thong thả như ở nhà mình nhé. Cần gì bạn nhắn tụi mình bất cứ lúc nào, tụi mình ở ngay gần thôi."},
+  tv:{en:"Welcome home to Trấn Vũ, a quiet street along Trúc Bạch Lake. A few steps out the door you'll find a sunrise walk by the water, a strong Vietnamese coffee and a hot bowl of phở. Make yourself at home, take your time, and message us whenever you need anything. We're always close by.",
+      vi:"Chào mừng bạn về nhà ở phố Trấn Vũ, con phố yên bình ven hồ Trúc Bạch. Bước ra khỏi cửa vài bước là có đường dạo quanh hồ lúc bình minh, một ly cà phê đậm vị và bát phở nóng hổi. Cứ thong thả như ở nhà mình nhé. Cần gì bạn nhắn tụi mình bất cứ lúc nào, tụi mình luôn ở gần bên."}
+};
 const BYSLUG = {'truc-bach':'tb','tran-vu':'tv'};
 
 const T = {
   en:{guide:"A local's guide to Hà Nội", choose:'Choose your home', homeOn:'Your home on', area:'Ba Đình, Hà Nội',
       tabs:{welcome:'Welcome',stay:'Your stay',guide:'Local guide',map:'Map'},
-      noteK:'A note from your host', noteSig:'— Your Sunview host',
+      noteK:'A note from your host', noteSig:'With warmth, your Sunview host',
       yourHome:'Your home on', photosLede:'Swipe through — this is where you\'ll be staying.',
       essentials:'The essentials', essLede:'Tap a password to copy it.', wifi:'WiFi', pw:'Password', copied:'Password copied',
       checkin:'Check-in', checkout:'Check-out', from:'from', by:'by', gate:'Main entrance', hotline:'Hotline 24/7', maxG:n=>`Max ${n} guests per room`,
@@ -535,7 +555,7 @@ const T = {
       footer:'Made with love in Hà Nội', fab:'Chat with us on WhatsApp', roomsH:'All Sunview rooms', roomsLede:'Four apartments in two buildings by Trúc Bạch Lake. Book your next stay, or share one with a friend.', here:'In this building', other:'Our other building', book:'Book on Airbnb', fav:'Guest favourite', facts:(r,b)=>`${r.br} bedroom${r.br>1?'s':''}, ${b}, up to ${r.guests} guests`, no:'No.', waHi:s=>`Hi Sunview! I'm a guest at ${s}.`},
   vi:{guide:'Cẩm nang Hà Nội của người bản địa', choose:'Chọn nơi ở của bạn', homeOn:'Nhà của bạn ở phố', area:'Ba Đình, Hà Nội',
       tabs:{welcome:'Chào mừng',stay:'Lưu trú',guide:'Cẩm nang',map:'Bản đồ'},
-      noteK:'Lời nhắn từ chủ nhà', noteSig:'— Chủ nhà Sunview',
+      noteK:'Lời nhắn từ chủ nhà', noteSig:'Thương mến, chủ nhà Sunview',
       yourHome:'Nhà của bạn ở phố', photosLede:'Vuốt để xem — đây là nơi bạn sẽ ở.',
       essentials:'Thông tin cần biết', essLede:'Chạm vào mật khẩu để sao chép.', wifi:'WiFi', pw:'Mật khẩu', copied:'Đã sao chép mật khẩu',
       checkin:'Nhận phòng', checkout:'Trả phòng', from:'từ', by:'trước', gate:'Giờ mở cổng', hotline:'Hotline 24/7', maxG:n=>`Tối đa ${n} người / phòng`,
@@ -679,7 +699,7 @@ function renderProperty(pid, tab, keepScroll){
    </section>
    <nav class="tabs"><div class="tabs-in">${tabs.map(k=>`<button class="tab${k===tab?' on':''}" data-tab="${k}">${t.tabs[k]}</button>`).join('')}</div></nav>
    <main class="wrap" id="panel"></main>
-   <footer><div class="ft-bg"><img loading="lazy" src="images/tv-11.jpg" alt=""></div>${logo('b')}<div class="f1">${SLOGAN[lang]}</div><div class="f2"><b style="font-weight:600;color:#f1dfb6">Sunview Apartment</b></div><div class="f2">${p.addr}</div><div class="f2">${t.footer}</div></footer>
+   <footer><div class="ft-bg ft-${pid}"><img loading="lazy" src="images/${pid==='tb'?'ft-tb-bed':'ft-tv'}.jpg" alt=""></div>${logo('b')}<div class="f1">${SLOGAN[lang]}</div><div class="f2"><b style="font-weight:600;color:#f1dfb6">Sunview Apartment</b></div><div class="f2">${p.addr}</div><div class="f2">${t.footer}</div></footer>
    ${fab(t.waHi(p.street))}`;
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{location.hash='/'+p.slug+'/'+b.dataset.tab});
   slideshow($('#hero'),p.photos,$('#hcap'));
@@ -697,7 +717,7 @@ function pWelcome(pid){
   const p=PROPS[pid], t=T[lang], tr=D[lang];
   return `
   <div class="postcard"><div class="pc-stamp">${logo('b')}</div>
-    <div class="pc-k">${t.noteK}</div><p>${esc(tr.subtitle)}</p><div class="sig">${t.noteSig}</div></div>
+    <div class="pc-k">${t.noteK}</div><p>${esc(HOST_NOTE[pid][lang])}</p><div class="sig">${t.noteSig}</div></div>
   ${roomsHTML(pid)}
 
   <div class="car-head"><h2 class="h2"><span>${t.yourHome} <em>${p.street}</em></span></h2>
